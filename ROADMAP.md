@@ -6,9 +6,9 @@ Static web app (HTML/CSS/JS, no build step). Personal data stays in the phone's 
 ## Done
 - [x] **Step 1 — Reaction diary (v1):** log trigger, symptoms, severity, treatment, recovery, notes; summary stats; JSON backup/restore; CSV export for doctor.
 - [x] **Step 1b — Voice entry:** speak a description; the form fills itself in for review.
+- [x] **Step 2 — Live:** repo made public, GitHub Pages from branch `ccr-055722f6-x5kcqy` → https://visible-1.github.io/Supplementy/
 
 ## Next
-- [ ] **Step 2 — Get it on the phone:** choose hosting (repo is private → GitHub Pages needs a paid plan, or make repo public, or another free static host). Add to home screen.
 - [ ] **Step 3 — Medicines & supplements list:** name, dose, when, start/stop dates; emergency kit with expiry dates (EpiPen, inhaler).
 - [ ] **Step 4 — Daily check-in:** sleep, bloating (0–10), cycle day, short notes — under 30 seconds.
 - [ ] **Step 5 — Doctor summary:** one-page printable report (reactions, triggers, steroid courses, meds) for GP / immunologist.
@@ -20,4 +20,4 @@ Static web app (HTML/CSS/JS, no build step). Personal data stays in the phone's 
 - EpiPen expiry reminder.
 
 ## Open questions
-- Hosting choice (Step 2).
+- None right now.

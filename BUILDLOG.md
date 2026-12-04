@@ -17,3 +17,8 @@
 - Unsupported browsers see a hint to use the keyboard's 🎤 key instead.
 - Privacy: speech-to-text runs through the browser's speech service (Google on Android); only the text is stored, on the phone.
 - Tested parser with 3 sample sentences and the full flow with a simulated microphone; no console errors.
+
+## 2026-12-04 — Step 2: live on GitHub Pages
+- Rebuilt git history to remove the personal shopping list before going public (force-push, user approved). List kept off-repo.
+- Repo made public; Pages serves the branch root at https://visible-1.github.io/Supplementy/ (checked: HTTP 200).
+- Rule from now on: no personal health data, doses or notes in the repo — personal data lives only in the phone's browser.
