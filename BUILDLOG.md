@@ -22,3 +22,11 @@
 - Rebuilt git history to remove the personal shopping list before going public (force-push, user approved). List kept off-repo.
 - Repo made public; Pages serves the branch root at https://visible-1.github.io/Supplementy/ (checked: HTTP 200).
 - Rule from now on: no personal health data, doses or notes in the repo — personal data lives only in the phone's browser.
+
+## 2026-12-04 — Step 2b: share, backup reminder, spreadsheet import
+- **Share backup / Share spreadsheet**: uses the phone's share sheet (Web Share API) to send to Drive, Gmail, WhatsApp. Backup is shared as `.txt` because Chrome on Android refuses to share `.json`. Falls back to download where sharing isn't supported.
+- **Backup reminder**: banner when there are entries and no backup in 14+ days; "Last backup" shown in the backup card. Timestamp kept in `localStorage` (`supplementy.lastBackup`).
+- **Import** (one button) accepts JSON/TXT backups and CSV spreadsheets. CSV: flexible headings, comma or semicolon separated, Irish day-first dates (14/03/2026) or ISO. Symptoms/treatment/trigger text is matched with the voice-entry keyword rules ("ventolin" → Inhaler). Unreadable dates are reported by row; duplicates (same id, or same date + trigger) are skipped.
+- **Spreadsheet template** download with one example row (ignored on import).
+- Fix: `[hidden]` now always hides elements (CSS `display:flex` was overriding it).
+- Tested: CSV import of 4 rows (3 imported, 1 bad date reported), re-import skips duplicates, backup clears the banner, .txt restore into empty storage. No console errors.

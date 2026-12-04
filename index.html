@@ -20,6 +20,11 @@
 
   <p id="storage-warning" class="warn" hidden></p>
 
+  <aside id="backup-banner" class="banner" hidden>
+    <span id="backup-banner-text"></span>
+    <button type="button" id="backup-now" class="primary">Back up now</button>
+  </aside>
+
   <section class="card" id="stats" aria-label="Summary"></section>
 
   <button id="new-btn" class="primary big" type="button">＋ Log a reaction</button>
@@ -112,12 +117,27 @@
 
   <section class="card">
     <h2>Backup &amp; doctor export</h2>
-    <p class="muted">Entries live only in this browser on this phone. Export a backup now and then.</p>
+    <p class="muted">Entries live only in this browser on this phone. <span id="backup-status"></span></p>
+
+    <h3 class="sub-h">Backup</h3>
     <div class="row wrap">
-      <button type="button" id="export-json" class="ghost">Download backup</button>
-      <button type="button" id="export-csv" class="ghost">Download for doctor (CSV)</button>
-      <label class="ghost filebtn">Restore backup<input type="file" id="import-json" accept="application/json,.json" hidden></label>
+      <button type="button" id="share-json" class="primary">Share backup</button>
+      <button type="button" id="export-json">Download backup</button>
     </div>
+    <p class="muted small">Share sends it to Google Drive, Gmail, WhatsApp… (as a .txt file).</p>
+
+    <h3 class="sub-h">For your doctor</h3>
+    <div class="row wrap">
+      <button type="button" id="share-csv">Share spreadsheet</button>
+      <button type="button" id="export-csv">Download spreadsheet</button>
+    </div>
+
+    <h3 class="sub-h">Import</h3>
+    <div class="row wrap">
+      <label class="filebtn">Import backup or spreadsheet<input type="file" id="import-file" accept=".json,.txt,.csv,application/json,text/plain,text/csv" hidden></label>
+      <button type="button" id="template-csv">Spreadsheet template</button>
+    </div>
+    <p class="muted small">Add past reactions in Google Sheets or Excel using the template, save as CSV, then import. Dates can be 14/03/2026 or 2026-03-14. Duplicates are skipped.</p>
   </section>
 </main>
 

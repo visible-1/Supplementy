@@ -34,6 +34,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body {
   margin: 0;
   background: var(--bg);
@@ -90,6 +91,9 @@ button, .filebtn {
 .sev-Mild { color: var(--sev-mild); }
 .sev-Moderate { color: var(--sev-moderate); }
 .sev-Severe { color: var(--sev-severe); }
+.sub-h { font-size: .95rem; margin: 16px 0 8px; }
+.banner { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+  padding: 12px 14px; border-radius: 10px; background: var(--chip-on); border: 1px solid var(--accent); }
 .small { font-size: .85rem; margin: 6px 0 0; }
 .voice { margin: 0 0 16px; padding: 12px; border: 1px dashed var(--accent); border-radius: 10px; }
 .voice-btn { width: 100%; padding: 12px; font-weight: 600; border-color: var(--accent); color: var(--accent); }
