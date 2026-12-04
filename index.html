@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f766e">
+<title>Supplementy</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Supplementy</h1>
+  <p class="sub">Reaction &amp; trigger diary</p>
+</header>
+
+<main>
+  <aside class="alert" role="note">
+    <strong>Throat, breathing or faint?</strong> EpiPen first, then call <a href="tel:112">112</a>. Don't log now — log later.
+  </aside>
+
+  <p id="storage-warning" class="warn" hidden></p>
+
+  <section class="card" id="stats" aria-label="Summary"></section>
+
+  <button id="new-btn" class="primary big" type="button">＋ Log a reaction</button>
+
+  <form id="entry-form" class="card" hidden>
+    <h2>New reaction</h2>
+
+    <div id="voice" class="voice" hidden>
+      <button type="button" id="voice-btn" class="voice-btn">🎤 Speak the entry</button>
+      <p class="muted small">Say what happened, e.g. “Oven cleaner in the kitchen, throat swelling and wheezing, severe, used EpiPen and steroids, took two days to recover.” Then check the ticks before saving.</p>
+      <p id="voice-live" class="voice-live" aria-live="polite" hidden></p>
+      <p class="muted small">Speech is converted to text by your browser’s speech service (Google on Android). Only the text is kept, on this phone.</p>
+    </div>
+    <p id="voice-unsupported" class="muted small" hidden>Voice: tap a text box and use the 🎤 key on your keyboard.</p>
+
+    <label class="field">When
+      <input type="datetime-local" name="when" required>
+    </label>
+
+    <fieldset class="field">
+      <legend>Trigger type</legend>
+      <div class="chips" data-name="triggerType" data-type="radio">
+        <label><input type="radio" name="triggerType" value="Chemical" required><span>Chemical</span></label>
+        <label><input type="radio" name="triggerType" value="Food"><span>Food</span></label>
+        <label><input type="radio" name="triggerType" value="Dust"><span>Dust</span></label>
+        <label><input type="radio" name="triggerType" value="Other"><span>Other</span></label>
+        <label><input type="radio" name="triggerType" value="Unknown"><span>Unknown</span></label>
+      </div>
+    </fieldset>
+
+    <label class="field">What exactly, and where?
+      <input type="text" name="triggerDetail" placeholder="e.g. oven cleaner spray, closed kitchen, 10 min" autocomplete="off">
+    </label>
+
+    <fieldset class="field">
+      <legend>Symptoms</legend>
+      <div class="chips">
+        <label><input type="checkbox" name="symptoms" value="Hives/itch"><span>Hives / itch</span></label>
+        <label><input type="checkbox" name="symptoms" value="Flushing"><span>Flushing</span></label>
+        <label><input type="checkbox" name="symptoms" value="Stomach/bloating"><span>Stomach / bloating</span></label>
+        <label><input type="checkbox" name="symptoms" value="Wheeze/breathing"><span>Wheeze / breathing</span></label>
+        <label><input type="checkbox" name="symptoms" value="Throat swelling"><span>Throat swelling</span></label>
+        <label><input type="checkbox" name="symptoms" value="Faint/dizzy"><span>Faint / dizzy</span></label>
+        <label><input type="checkbox" name="symptoms" value="Racing heart"><span>Racing heart</span></label>
+        <label><input type="checkbox" name="symptoms" value="Brain fog"><span>Brain fog</span></label>
+        <label><input type="checkbox" name="symptoms" value="Headache"><span>Headache</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="field">
+      <legend>Severity</legend>
+      <div class="chips">
+        <label><input type="radio" name="severity" value="Mild" required><span>Mild</span></label>
+        <label><input type="radio" name="severity" value="Moderate"><span>Moderate</span></label>
+        <label><input type="radio" name="severity" value="Severe"><span>Severe</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="field">
+      <legend>What you used</legend>
+      <div class="chips">
+        <label><input type="checkbox" name="treatment" value="EpiPen"><span>EpiPen</span></label>
+        <label><input type="checkbox" name="treatment" value="Inhaler"><span>Inhaler</span></label>
+        <label><input type="checkbox" name="treatment" value="Antihistamine"><span>Antihistamine</span></label>
+        <label><input type="checkbox" name="treatment" value="Steroids"><span>Steroids</span></label>
+        <label><input type="checkbox" name="treatment" value="Called 112/999"><span>Called 112/999</span></label>
+        <label><input type="checkbox" name="treatment" value="Hospital/A&amp;E"><span>Hospital / A&amp;E</span></label>
+      </div>
+    </fieldset>
+
+    <label class="field">Recovery time
+      <input type="text" name="recovery" placeholder="e.g. 3 hours, 2 days" autocomplete="off">
+    </label>
+
+    <label class="field">Notes
+      <textarea name="notes" rows="3" placeholder="Anything else: cycle day, sleep, food that day…"></textarea>
+    </label>
+
+    <div class="row">
+      <button type="submit" class="primary">Save</button>
+      <button type="button" id="cancel-btn" class="ghost">Cancel</button>
+    </div>
+  </form>
+
+  <section aria-label="Entries">
+    <h2 class="list-title">History</h2>
+    <ol id="entries" class="entries"></ol>
+    <p id="empty" class="muted">No reactions logged yet.</p>
+  </section>
+
+  <section class="card">
+    <h2>Backup &amp; doctor export</h2>
+    <p class="muted">Entries live only in this browser on this phone. Export a backup now and then.</p>
+    <div class="row wrap">
+      <button type="button" id="export-json" class="ghost">Download backup</button>
+      <button type="button" id="export-csv" class="ghost">Download for doctor (CSV)</button>
+      <label class="ghost filebtn">Restore backup<input type="file" id="import-json" accept="application/json,.json" hidden></label>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
